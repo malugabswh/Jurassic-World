@@ -18,11 +18,11 @@ $opcao = readline();
 switch ($opcao) {
 
     case 1:
-        echo "\nADICIONAR UM DINO\n";
+        echo "\nAdiciona um dinossauro\n";
         break;
 
     case 2:
-        echo "\nREMOVER UM DINO\n";
+        echo "\nRemover um dinossauro\n";
         break;
 
     case 3:
@@ -54,29 +54,27 @@ switch ($opcao) {
                 break;
 
             case 3:
-                echo "\nLISTAR POR NOME ESPECÍFICO\n";
+                echo "\nListar por nome\n";
                 break;
 
             case 4:
-                echo "\nLISTANDO TODOS OS DINOSSAUROS\n";
+                echo "\nListar todos\n";
                 break;
 
             case 5:
-                echo "\nVoltando ao menu principal...\n";
+                echo "\nVoltando ao menu principal\n";
                 break;
 
             default:
-                echo "\nOpção inválida!\n";
+                echo "\n- Opção inválida -\n";
         }
 
         break;
 
     case 4:
-        echo "\nEncerrando o Dino Database...\n";
+        echo "\n- Encerrando -\n";
         break;
 
     default:
-        echo "\nOpção inválida!\n";
+        echo "\n- Opção inválida -\n";
 }
-
-?>
