@@ -2,7 +2,7 @@
 <?php
 
 echo "=====================================\n";
-echo "       🦖 DINO DATABASE 🦖\n";
+echo "       MUSEU DE DINOSSAUROS\n";
 echo "=====================================\n";
 
 echo "\n========== MENU PRINCIPAL ==========\n";
