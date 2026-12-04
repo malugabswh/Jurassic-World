@@ -1,48 +1,82 @@
+
 <?php
-require_once __DIR__ . '/src/util/Connection.php';
-require_once __DIR__ . '/src/modelo/Dinossauro.php';
-require_once __DIR__ . '/src/dao/DinossauroDAO.php';
 
-try {
-    $dao = new DinossauroDAO(Connection::getConnection());
-    do {
-        echo "\n=== Museu dos Dinossauros ===\n1 - Cadastrar dinossauro\n2 - Listar todos\n3 - Buscar por ID\n4 - Excluir por ID\n0 - Sair\nEscolha: ";
-        $opcao = trim(fgets(STDIN));
-        switch ($opcao) {
-            case '1':
-                echo 'Nome: '; $nome = trim(fgets(STDIN));
-                echo 'Espécie: '; $especie = trim(fgets(STDIN));
-                echo 'Período geológico: '; $periodo = trim(fgets(STDIN));
-                echo 'Dieta (herbívoro/carnívoro/onívoro): '; $dieta = trim(fgets(STDIN));
-                echo 'Altura em metros: '; $altura = (float) trim(fgets(STDIN));
-                echo 'Peso em kg: '; $peso = (float) trim(fgets(STDIN));
-                $dao->inserir(new Dinossauro($nome, $especie, $periodo, $dieta, $altura, $peso));
-                echo "Cadastro salvo!\n";
+echo "=====================================\n";
+echo "       🦖 DINO DATABASE 🦖\n";
+echo "=====================================\n";
+
+echo "\n========== MENU PRINCIPAL ==========\n";
+echo "1 - Adicionar um dino\n";
+echo "2 - Remover um dino\n";
+echo "3 - Mostrar dinossauros\n";
+echo "4 - Sair\n";
+
+echo "\nEscolha uma opção: ";
+
+$opcao = readline();
+
+switch ($opcao) {
+
+    case 1:
+        echo "\nADICIONAR UM DINO\n";
+        break;
+
+    case 2:
+        echo "\nREMOVER UM DINO\n";
+        break;
+
+    case 3:
+
+        echo "\n====== MOSTRAR DINOSSAUROS ======\n";
+        echo "1 - Listar por época\n";
+        echo "2 - Listar por alimentação\n";
+        echo "3 - Listar por nome específico\n";
+        echo "4 - Listar todos\n";
+        echo "5 - Voltar\n";
+
+        $mostrar = readline("\nEscolha uma opção: ");
+
+        switch ($mostrar) {
+
+            case 1:
+                echo "\n====== ESCOLHA A ÉPOCA ======\n";
+                echo "1 - Triássico\n";
+                echo "2 - Jurássico\n";
+                echo "3 - Cretáceo\n";
+                echo "4 - Voltar\n";
                 break;
-            case '2':
-                $itens = $dao->listarTodos();
-                if (!$itens) echo "Nenhum dinossauro cadastrado.\n";
-                foreach ($itens as $d) exibir($d);
+
+            case 2:
+                echo "\n====== TIPO DE ALIMENTAÇÃO ======\n";
+                echo "1 - Carnívoro\n";
+                echo "2 - Herbívoro\n";
+                echo "3 - Voltar\n";
                 break;
-            case '3':
-                echo 'ID: '; $d = $dao->buscarPorId((int) trim(fgets(STDIN)));
-                $d ? exibir($d) : print("Dinossauro não encontrado.\n");
+
+            case 3:
+                echo "\nLISTAR POR NOME ESPECÍFICO\n";
                 break;
-            case '4':
-                echo 'ID para excluir: '; $ok = $dao->excluir((int) trim(fgets(STDIN)));
-                echo $ok ? "Registro excluído.\n" : "ID não encontrado.\n";
+
+            case 4:
+                echo "\nLISTANDO TODOS OS DINOSSAUROS\n";
                 break;
-            case '0': echo "Até a próxima!\n"; break;
-            default: echo "Opção inválida.\n";
+
+            case 5:
+                echo "\nVoltando ao menu principal...\n";
+                break;
+
+            default:
+                echo "\nOpção inválida!\n";
         }
-    } while ($opcao !== '0');
-} catch (Throwable $e) {
-    fwrite(STDERR, 'Erro: ' . $e->getMessage() . "\nVerifique a conexão e o banco de dados.\n");
-    exit(1);
+
+        break;
+
+    case 4:
+        echo "\nEncerrando o Dino Database...\n";
+        break;
+
+    default:
+        echo "\nOpção inválida!\n";
 }
 
-function exibir(array $d): void
-{
-    printf("ID %d | %s (%s) | %s | %s | altura %.2f m | peso %.2f kg\n",
-        $d['id'], $d['nome'], $d['especie'], $d['periodo'], $d['dieta'], $d['altura_m'], $d['peso_kg']);
-}
+?>
