@@ -1,10 +1,10 @@
 <?php
 
-require_once("modelo/Dino.php");
-require_once("modelo/Triassico.php");
-require_once("modelo/Jurassico.php");
-require_once("modelo/Cretaceo.php");
-require_once("util/conexao.php");
+require_once(__DIR__ . "/../modelo/Dino.php");
+require_once(__DIR__ . "/../modelo/Triassico.php");
+require_once(__DIR__ . "/../modelo/Jurassico.php");
+require_once(__DIR__ . "/../modelo/Cretaceo.php");
+require_once(__DIR__ . "/../util/conexao.php");
 
 class DinoDAO 
 {
