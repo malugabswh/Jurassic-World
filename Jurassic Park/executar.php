@@ -14,126 +14,138 @@ require_once("util/conexao.php");
 // print_r($conexao);
 // exit;
 
-echo "=====================================\n";
-echo "       MUSEU DE DINOSSAUROS\n";
-echo "=====================================\n";
+do {
 
-echo "\n========== MENU PRINCIPAL ==========\n";
-echo "1 - Adicionar um Dinossauro\n";
-echo "2 - Remover um dino\n";
-echo "3 - Mostrar dinossauros\n";
-echo "4 - Sair\n";
+    echo "=====================================\n";
+    echo "       MUSEU DE DINOSSAUROS\n";
+    echo "=====================================\n";
 
-echo "\nEscolha uma opção: ";
+    echo "\n========== MENU PRINCIPAL ==========\n";
+    echo "1 - Adicionar um Dinossauro\n";
+    echo "2 - Remover um dino\n";
+    echo "3 - Mostrar dinossauros\n";
+    echo "4 - Sair\n";
 
-$opcao = readline();
+    echo "\nEscolha uma opção: ";
 
-switch ($opcao) {
+    $opcao = readline();
 
-    case 1:
-        //ADICIONAR DINO TRI
-        echo "\nAdiciona um dinossauro\n";
+    switch ($opcao) {
 
-        $nome = readline("Informe o nome do dinossauro: ");
-        $alimentacao = readline("Informe a alimentação do dinossauro: ");
-        $peso = readline("Informe o peso do dinossauro: ");
-        $comprimento = readline("Informe o comprimento do dinossauro: ");
+        case 1:
+            //ADICIONAR DINOSSAURO
+            echo "\nAdiciona um dinossauro\n";
 
-        echo "\n========== ÉPOCAS JURASSICAS ==========\n";
-        echo "1 - Adicionar um Dinossauro do Triassíco\n";
-        echo "2 - Adicionar um Dinossauro do Jurassíco\n";
-        echo "3 - Adicionar um Dinossauro do Cretáceo\n";;
+            $nome = readline("Informe o nome do dinossauro: ");
+            $alimentacao = readline("Informe a alimentação do dinossauro: ");
+            $peso = readline("Informe o peso do dinossauro: ");
+            $comprimento = readline("Informe o comprimento do dinossauro: ");
 
-        $opcao = readline();
+            echo "\n========== ÉPOCAS JURASSICAS ==========\n";
+            echo "1 - Adicionar um Dinossauro do Triassíco\n";
+            echo "2 - Adicionar um Dinossauro do Jurassíco\n";
+            echo "3 - Adicionar um Dinossauro do Cretáceo\n";
+            echo "4 - Voltar\n";
 
-        $dinoDAO = new DinoDAO();
+            $opcao = readline();
 
-        switch ($opcao) {
+            $dinoDAO = new DinoDAO();
 
-            case 1:
-                $dino = new Triassico($nome, "Triassico", $alimentacao, $peso, $comprimento);
+            switch ($opcao) {
 
-                $dinoDAO->inserirDino($dino);
+                case 1:
+                    //Adicioando Dinossauro Triassico
+                    $dino = new Triassico($nome, "Triassico", $alimentacao, $peso, $comprimento);
 
-                echo "Dinossauro inserido!!!";
+                    $dinoDAO->inserirDino($dino);
 
-                break;
+                    echo "Dinossauro inserido!!!\n\n";
+
+                    break;
 
 
-            case 2:
-                $dino = new Jurassico($nome, "Jurassico", $alimentacao, $peso, $comprimento);
+                case 2:
+                    //Adicionando Dinossauro Jurassico
+                    $dino = new Jurassico($nome, "Jurassico", $alimentacao, $peso, $comprimento);
 
-                $dinoDAO->inserirDino($dino);
+                    $dinoDAO->inserirDino($dino);
 
-                echo "Dinossauro inserido!!!";
+                    echo "Dinossauro inserido!!!\n\n";
 
-                break;
+                    break;
 
-            case 3:
-                $dino = new Cretaceo($nome, "Cretaceo", $alimentacao, $peso, $comprimento);
+                case 3:
+                    //Adicionando Dinossauro Creataceo
+                    $dino = new Cretaceo($nome, "Cretaceo", $alimentacao, $peso, $comprimento);
 
-                $dinoDAO->inserirDino($dino);
+                    $dinoDAO->inserirDino($dino);
 
-                echo "Dinossauro inserido!!!";
+                    echo "Dinossauro inserido!!!\n\n";
 
-                break;
-        }
-        break;
+                    break;
 
-    case 2:
-        echo "\nRemover um dinossauro\n";
-        break;
+                case 4:
+                    //Voltar
+                    echo "Volando...";
+                    break;
+            }
+            break;
 
-    case 3:
+        case 2:
+            echo "\nRemover um dinossauro\n";
+            break;
 
-        echo "\n====== MOSTRAR DINOSSAUROS ======\n";
-        echo "1 - Listar por época\n";
-        echo "2 - Listar por alimentação\n";
-        echo "3 - Listar por ID\n";
-        echo "4 - Listar todos\n";
-        echo "5 - Voltar\n";
+        case 3:
 
-        $mostrar = readline("\nEscolha uma opção: ");
+            echo "\n====== MOSTRAR DINOSSAUROS ======\n";
+            echo "1 - Listar por época\n";
+            echo "2 - Listar por alimentação\n";
+            echo "3 - Listar por ID\n";
+            echo "4 - Listar todos\n";
+            echo "5 - Voltar\n";
 
-        switch ($mostrar) {
+            $mostrar = readline("\nEscolha uma opção: ");
 
-            case 1:
-                echo "\n====== ESCOLHA A ÉPOCA ======\n";
-                echo "1 - Triássico\n";
-                echo "2 - Jurássico\n";
-                echo "3 - Cretáceo\n";
-                echo "4 - Voltar\n";
-                break;
+            switch ($mostrar) {
 
-            case 2:
-                echo "\n====== TIPO DE ALIMENTAÇÃO ======\n";
-                echo "1 - Carnívoro\n";
-                echo "2 - Herbívoro\n";
-                echo "3 - Voltar\n";
-                break;
+                case 1:
+                    echo "\n====== ESCOLHA A ÉPOCA ======\n";
+                    echo "1 - Triássico\n";
+                    echo "2 - Jurássico\n";
+                    echo "3 - Cretáceo\n";
+                    echo "4 - Voltar\n";
+                    break;
 
-            case 3:
-                echo "\nListar por ID\n";
-                break;
+                case 2:
+                    echo "\n====== TIPO DE ALIMENTAÇÃO ======\n";
+                    echo "1 - Carnívoro\n";
+                    echo "2 - Herbívoro\n";
+                    echo "3 - Voltar\n";
+                    break;
 
-            case 4:
-                echo "\nListar todos\n";
-                break;
+                case 3:
+                    echo "\nListar por ID\n";
+                    break;
 
-            case 5:
-                echo "\nVoltando ao menu principal\n";
-                break;
+                case 4:
+                    echo "\nListar todos\n";
+                    break;
 
-            default:
-                echo "\n- Opção inválida -\n";
-        }
+                case 5:
+                    echo "\nVoltando ao menu principal\n";
+                    break;
 
-        break;
+                default:
+                    echo "\n- Opção inválida -\n";
+            }
 
-    case 4:
-        echo "\n- Encerrando -\n";
-        break;
+            break;
 
-    default:
-        echo "\n- Opção inválida -\n";
-}
+        case 4:
+            echo "\n- Encerrando -\n";
+            break;
+
+        default:
+            echo "\n- Opção inválida -\n";
+    }
+} while ($opcao != 4);
