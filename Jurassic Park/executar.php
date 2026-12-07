@@ -86,13 +86,45 @@ do {
 
                 case 4:
                     //Voltar
-                    echo "Volando...";
+                    echo "Volando...\n\n";
                     break;
             }
             break;
 
         case 2:
             echo "\nRemover um dinossauro\n";
+
+            echo "Informe o ID do dinossauro que deseja remover: ";
+            $id = readline();
+
+            if(!ctype_digit($id) || (int) $id < 0){
+                echo "\n\nID inválido!\n";
+                break;
+            }
+
+            $dinoDAO = new DinoDAO();
+
+            $dino = $dinoDAO->buscarPorID((int)$id);
+
+            if($dino == null){
+                echo "\n\n Dinossauro não encontrado...\n\n";
+                break;
+            }
+
+            echo "Você deseja remover o dinossauro: " . $dino->getNome_Dino() . "?\n";
+
+            $confirmacao = readline("Digite S para confirmar ou N para cancelar\n\n");
+
+            if (strtoupper($confirmacao) == "S"){
+
+                if ($dinoDAO->removerDino((int) $id)) {
+                    echo "\n\nDinossauro removido com sucesso!!\n\n";
+                }
+
+            }else {
+                echo "\n\n Remoção cancelada...\n\n";
+            }
+
             break;
 
         case 3:
@@ -132,7 +164,7 @@ do {
                     break;
 
                 case 5:
-                    echo "\nVoltando ao menu principal\n";
+                    echo "\nVoltando...\n";
                     break;
 
                 default:
