@@ -6,7 +6,7 @@ require_once(__DIR__ . "/../modelo/Jurassico.php");
 require_once(__DIR__ . "/../modelo/Cretaceo.php");
 require_once(__DIR__ . "/../util/conexao.php");
 
-class DinoDAO 
+class DinoDAO
 {
 
     public function inserirDino(Dino $Dino)
@@ -19,13 +19,95 @@ class DinoDAO
         $stm = $conexao->prepare($sql);
 
         $stm->execute(array(
-        $Dino->getNome_Dino(),
-        $Dino->getEpoca_Dino(),
-        $Dino->getPeso_Dino(),
-        $Dino->getAlimentacao_Dino(),
-        $Dino->getComprimento_Dino()
+            $Dino->getNome_Dino(),
+            $Dino->getEpoca_Dino(),
+            $Dino->getPeso_Dino(),
+            $Dino->getAlimentacao_Dino(),
+            $Dino->getComprimento_Dino()
         ));
-
     }
 
+    public function removerDino(int $id)
+    {
+
+        $sql = "DELETE FROM Dino_Dados WHERE ID = ?";
+        $conexao = Conexao::getConexao();
+        $stm = $conexao->prepare($sql);
+
+        $stm->execute(array($id));
+
+        return $stm->rowCount() > 0;
+    }
+
+    public function buscarPorID(int $id)
+    {
+        $sql = "SELECT * FROM Dino_Dados WHERE ID = ?";
+
+        $conexao = Conexao::getConexao();
+        $stm = $conexao->prepare($sql);
+        $stm->execute(array($id));
+
+        $dados = $stm->fetchAll(PDO::FETCH_ASSOC);
+
+        if (count($dados) == 0) {
+            return null;
+        }
+
+        $dinos = $this->mapear($dados);
+
+        return $dinos[0];
+    }
+
+    public function mapear(array $dados)
+    {
+
+        $dinos = [];
+
+        foreach ($dados as $d) {
+
+            $Epoca_Dino = $d["Epoca_Dino"];
+
+            $dino = null;
+
+            if ($Epoca_Dino == "Triassico") {
+                $dino = new Triassico(
+                    $d["Nome_Dino"],
+                    $d["Epoca_Dino"],
+                    $d["Alimentacao_Dino"],
+                    $d["Peso_Dino"],
+                    $d["Comprimento_Dino"]
+                );
+            }
+
+            else if ($Epoca_Dino == "Jurassico") {
+                $dino = new Jurassico(
+                    $d["Nome_Dino"],
+                    $d["Epoca_Dino"],
+                    $d["Alimentacao_Dino"],
+                    $d["Peso_Dino"],
+                    $d["Comprimento_Dino"]
+                );
+            }
+            else if ($Epoca_Dino == "Cretaceo") {
+                $dino = new Cretaceo(
+                    $d["Nome_Dino"],
+                    $d["Epoca_Dino"],
+                    $d["Alimentacao_Dino"],
+                    $d["Peso_Dino"],
+                    $d["Comprimento_Dino"]
+                );
+            }
+
+            else {
+                continue;
+            }
+
+            $dino->setID($d["ID"]);
+
+            array_push($dinos, $dino);
+
+        }
+
+        return $dinos;
+    }
 }
