@@ -7,6 +7,28 @@ require_once("modelo/Cretaceo.php");
 require_once("dao/dinoDAO.php");
 require_once("util/conexao.php");
 
+
+function listarDinos($dinos)
+{
+    if (empty($dinos)) {
+        echo "\nNenhum dinossauro encontrado!\n";
+        return;
+    }
+
+    foreach ($dinos as $dino) {
+
+        echo "\n------------------------------\n";
+        echo "ID: " . $dino->getID() . "\n";
+        echo "Nome: " . $dino->getNome_Dino() . "\n";
+        echo "Época: " . $dino->getEpoca_Dino() . "\n";
+        echo "Alimentação: " . $dino->getAlimentacao_Dino() . "\n";
+        echo "Peso: " . $dino->getPeso_Dino() . " kg\n";
+        echo "Comprimento: " . $dino->getComprimento_Dino() . " metros\n";
+        echo "------------------------------\n";
+    }
+}
+
+
 //Testar a conexão com o banco de dados
 // require_once("util/Conexao.php");
 
@@ -86,7 +108,7 @@ do {
 
                 case 4:
                     //Voltar
-                    echo "Volando...\n\n";
+                    echo "Volando\n\n";
                     break;
             }
             break;
@@ -107,7 +129,7 @@ do {
             $dino = $dinoDAO->buscarPorID((int)$id);
 
             if($dino == null){
-                echo "\n\n Dinossauro não encontrado...\n\n";
+                echo "\n\n Dinossauro não encontrado\n\n";
                 break;
             }
 
@@ -122,12 +144,16 @@ do {
                 }
 
             }else {
-                echo "\n\n Remoção cancelada...\n\n";
+                echo "\n\n Remoção cancelada\n\n";
             }
 
             break;
 
+        
+
         case 3:
+
+            $dinoDAO = new DinoDAO();
 
             echo "\n====== MOSTRAR DINOSSAUROS ======\n";
             echo "1 - Listar por época\n";
@@ -141,37 +167,114 @@ do {
             switch ($mostrar) {
 
                 case 1:
+
                     echo "\n====== ESCOLHA A ÉPOCA ======\n";
                     echo "1 - Triássico\n";
                     echo "2 - Jurássico\n";
                     echo "3 - Cretáceo\n";
                     echo "4 - Voltar\n";
+
+                    $epoca = readline("\nEscolha uma opção: ");
+
+                    $epocas = [
+                        1 => "Triassico",
+                        2 => "Jurassico",
+                        3 => "Cretaceo"
+                    ];
+
+                    if (isset($epocas[$epoca])) {
+
+                        $dinos = $dinoDAO->listarPorEpoca($epocas[$epoca]);
+
+                        listarDinos($dinos);
+
+                    } elseif ($epoca == 4) {
+
+                        echo "\nVoltando...\n";
+
+                    } else {
+
+                        echo "\nOpção inválida!\n";
+
+                    }
+
                     break;
 
                 case 2:
+
                     echo "\n====== TIPO DE ALIMENTAÇÃO ======\n";
                     echo "1 - Carnívoro\n";
                     echo "2 - Herbívoro\n";
-                    echo "3 - Voltar\n";
+
+                    $alimentacoes = [
+                        1 => "Carnivoro",
+                        2 => "Herbivoro"
+                    ];
+
+                    $alimentacao = readline("\nEscolha uma opção: ");
+
+                    if (isset($alimentacoes[$alimentacao])) {
+
+                        $dinos = $dinoDAO->listarPorAlimentacao(
+                            $alimentacoes[$alimentacao]
+                        );
+
+                        listarDinos($dinos);
+
+                    } else {
+
+                        echo "\nOpção inválida!\n";
+
+                    }
+
                     break;
 
                 case 3:
-                    echo "\nListar por ID\n";
+
+                    $id = readline("\nDigite o ID do dinossauro: ");
+
+                    if (!ctype_digit($id) || (int)$id <= 0) {
+                        echo "\nID inválido!\n";
+                        break;
+                    }
+
+                    $dino = $dinoDAO->buscarPorID((int)$id);
+
+                    if ($dino == null) {
+
+                        echo "\nDinossauro não encontrado!\n";
+
+                    } else {
+
+                        listarDinos([$dino]);
+
+                    }
+
                     break;
 
                 case 4:
-                    echo "\nListar todos\n";
+
+                    $dinos = $dinoDAO->listarTodos();
+
+                    listarDinos($dinos);
+
                     break;
 
                 case 5:
-                    echo "\nVoltando...\n";
+
+                    echo "\nVoltando ao menu principal...\n";
+
                     break;
 
                 default:
-                    echo "\n- Opção inválida -\n";
+
+                    echo "\nOpção inválida!\n";
+
+                    break;
             }
 
             break;
+
 
         case 4:
             echo "\n- Encerrando -\n";
