@@ -39,6 +39,49 @@ class DinoDAO
         return $stm->rowCount() > 0;
     }
 
+
+public function listarTodos()
+{
+    $sql = "SELECT * FROM Dino_Dados";
+
+    $conexao = Conexao::getConexao();
+    $stm = $conexao->prepare($sql);
+    $stm->execute();
+
+    $dados = $stm->fetchAll(PDO::FETCH_ASSOC);
+
+    return $this->mapear($dados);
+}
+
+
+public function listarPorEpoca(string $epoca)
+{
+    $sql = "SELECT * FROM Dino_Dados WHERE Epoca_Dino = ?";
+
+    $conexao = Conexao::getConexao();
+    $stm = $conexao->prepare($sql);
+    $stm->execute(array($epoca));
+
+    $dados = $stm->fetchAll(PDO::FETCH_ASSOC);
+
+    return $this->mapear($dados);
+}
+
+
+public function listarPorAlimentacao(string $alimentacao)
+{
+    $sql = "SELECT * FROM Dino_Dados WHERE Alimentacao_Dino = ?";
+
+    $conexao = Conexao::getConexao();
+    $stm = $conexao->prepare($sql);
+    $stm->execute(array($alimentacao));
+
+    $dados = $stm->fetchAll(PDO::FETCH_ASSOC);
+
+    return $this->mapear($dados);
+}
+
+
     public function buscarPorID(int $id)
     {
         $sql = "SELECT * FROM Dino_Dados WHERE ID = ?";
